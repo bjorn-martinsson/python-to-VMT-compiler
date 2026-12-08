@@ -29,13 +29,14 @@ while True:
 
     if timer > 0.0:
         speedo = (total_dist + prev_total_dist) / (timer + prev_timer)
-
+    
     if timer >= timer_delay:
         prev_timer = timer
         prev_total_dist = total_dist
         total_dist = 0.0
         timer = 0.0
 
+    # If player is not moving in z-direction, then use PlayerSpeed for speedo
     if abs(dz) <= eps:
         speedo = v
 
